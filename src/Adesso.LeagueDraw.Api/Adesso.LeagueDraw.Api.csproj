@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Adesso.LeagueDraw.Api</RootNamespace>
+    <AssemblyName>Adesso.LeagueDraw.Api</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Adesso.LeagueDraw.Application\Adesso.LeagueDraw.Application.csproj" />
+    <ProjectReference Include="..\Adesso.LeagueDraw.Infrastructure\Adesso.LeagueDraw.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
