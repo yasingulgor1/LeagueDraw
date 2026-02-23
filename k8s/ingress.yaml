@@ -1,0 +1,27 @@
+# Optional: enable for external access. Requires ingress controller (e.g. nginx, traefik).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: leaguedraw-api
+  namespace: adesso-leaguedraw
+  labels:
+    app: leaguedraw-api
+  # annotations:
+  #   kubernetes.io/ingress.class: nginx
+  #   cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: leaguedraw.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: leaguedraw-api
+                port:
+                  number: 80
+  # tls:
+  #   - hosts: [leaguedraw.local]
+  #     secretName: leaguedraw-tls

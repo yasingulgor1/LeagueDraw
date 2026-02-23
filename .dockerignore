@@ -1,0 +1,39 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Build outputs
+**/bin
+**/obj
+**/out
+
+# IDE / Editor
+.idea
+.vs
+.vscode
+*.user
+*.suo
+*.sln.docstates
+
+# Test and docs (not needed in image)
+tests
+**/*Tests*
+*.md
+COMMITS.md
+
+# Docker
+Dockerfile*
+.dockerignore
+docker-compose*
+.docker
+
+# K8s (deploy separately)
+k8s
+
+# Misc
+**/.DS_Store
+**/Thumbs.db
+*.db
+*.log
+**/node_modules

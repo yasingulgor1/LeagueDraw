@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: leaguedraw-api-config
+  namespace: adesso-leaguedraw
+  labels:
+    app: leaguedraw-api
+data:
+  # Override only if needed; default in Dockerfile is /app/data/leaguedraw.db
+  # ConnectionStrings__DefaultConnection: "Data Source=/app/data/leaguedraw.db"
+  Logging__LogLevel__Default: "Information"
+  Logging__LogLevel__Microsoft.AspNetCore: "Warning"

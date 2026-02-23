@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: leaguedraw-api
+  namespace: adesso-leaguedraw
+  labels:
+    app: leaguedraw-api
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+      protocol: TCP
+  selector:
+    app: leaguedraw-api
