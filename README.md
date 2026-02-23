@@ -1,6 +1,6 @@
-# Adesso World League – Kura Çekimi API
+# World League – Kura Çekimi API
 
-Adesso World League için **32 takımın** (8 ülke × 4 takım) gruplara yerleştirildiği kura çekimi **Web API** projesidir.
+World League için **32 takımın** (8 ülke × 4 takım) gruplara yerleştirildiği kura çekimi **Web API** projesidir.
 
 ## Teknolojiler
 
