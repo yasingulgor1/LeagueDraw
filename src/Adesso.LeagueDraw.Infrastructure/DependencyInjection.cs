@@ -5,6 +5,8 @@ using Adesso.LeagueDraw.Infrastructure.Data;
 using Adesso.LeagueDraw.Infrastructure.Draw;
 using Adesso.LeagueDraw.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -31,19 +33,15 @@ public static class DependencyInjection
         await using var scope = serviceProvider.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<LeagueDrawDbContext>();
 
-        bool needsSeed;
-        try
-        {
-            needsSeed = !await db.Countries.AnyAsync(cancellationToken).ConfigureAwait(false);
-        }
-        catch
-        {
-            await db.Database.EnsureDeletedAsync(cancellationToken).ConfigureAwait(false);
-            await db.Database.EnsureCreatedAsync(cancellationToken).ConfigureAwait(false);
-            needsSeed = true;
-        }
+        var creator = db.GetService<IRelationalDatabaseCreator>();
 
-        if (needsSeed)
+        if (!await creator.ExistsAsync(cancellationToken).ConfigureAwait(false))
+            await creator.CreateAsync(cancellationToken).ConfigureAwait(false);
+
+        if (!await creator.HasTablesAsync(cancellationToken).ConfigureAwait(false))
+            await creator.CreateTablesAsync(cancellationToken).ConfigureAwait(false);
+
+        if (!await db.Countries.AnyAsync(cancellationToken).ConfigureAwait(false))
         {
             SeedInitialData(db);
             await db.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
